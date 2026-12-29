@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DECIMA — The Ten Kitchens</title>
 <meta name="description" content="One dish. Ten interpretations. Where great chefs disagree.">
+<meta name="theme-color" content="#FBF7EF">
+<meta property="og:title" content="DECIMA — The Ten Kitchens">
+<meta property="og:description" content="One dish. Ten interpretations. Where great chefs disagree.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://krishnanlalitya95.github.io/Decima/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +36,10 @@ nav a{opacity:.75;transition:opacity .3s}nav a:hover{opacity:1}
 @media(min-width:900px){nav{display:flex}}
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px clamp(20px,6vw,88px) 56px;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 46% at 68% 34%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),radial-gradient(90% 70% at 50% 110%,var(--paper2),rgba(244,237,223,0) 60%);z-index:-2}
-.hero-bowl{position:absolute;z-index:-1;right:-16vw;top:6vh;width:min(88vw,720px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 60px 90px -40px rgba(60,40,20,.45),0 18px 34px -18px rgba(60,40,20,.35);animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+.hero-bowl{position:absolute;z-index:-1;right:-22vw;top:9vh;width:min(92vw,720px);opacity:.96;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 60px 90px -40px rgba(60,40,20,.45),0 18px 34px -18px rgba(60,40,20,.35);animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
 .hero-bowl img{width:100%;height:100%;object-fit:cover;transform:scale(1.14)}
 @keyframes rise{from{opacity:0;transform:translateY(46px) scale(.985)}to{opacity:1;transform:none}}
-.hero-copy{max-width:640px;animation:rise 1.4s .15s cubic-bezier(.2,.7,.2,1) both}
+.hero-copy{max-width:640px;position:relative;animation:rise 1.4s .15s cubic-bezier(.2,.7,.2,1) both}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,9.5vw,118px);line-height:.98;letter-spacing:-.01em;margin:26px 0 22px}
 .hero h1 em{font-style:italic}
 .hero h1 .under{position:relative;white-space:nowrap}
@@ -53,6 +58,7 @@ nav a{opacity:.75;transition:opacity .3s}nav a:hover{opacity:1}
 .rail button:hover{transform:scale(1.07)}
 .rail button.active{outline-color:var(--haldi);color:var(--red)}
 .rail button.yours{background:var(--haldi);color:#1C1712}
+@media(max-width:759px){.hero{justify-content:flex-end;padding-top:46svh}.hero h1{font-size:clamp(50px,14.5vw,72px)}.hero p.lede{max-width:34ch}.hero-meta{gap:10px 22px}}
 @media(min-width:760px){.rail{display:flex}.hero-bowl{right:2vw;top:4vh;width:min(56vw,700px)}}
 @media(min-width:1280px){.hero-bowl{right:7vw}}
 section{padding:clamp(84px,12vw,150px) clamp(20px,6vw,88px)}
@@ -66,6 +72,17 @@ section{padding:clamp(84px,12vw,150px) clamp(20px,6vw,88px)}
 .ten{margin-top:clamp(48px,7vw,84px);border-top:1px solid var(--hair)}
 .course{display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:18px;width:100%;text-align:left;padding:26px 6px;border-bottom:1px solid var(--hair);transition:background .35s,padding-left .35s}
 .course:hover{background:rgba(255,255,255,.65);padding-left:16px}
+.course.active{background:#FFFDF8;box-shadow:inset 3px 0 0 var(--red)}
+.pin-btn{margin-top:26px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:#8A6A00;border:1px solid rgba(201,151,0,.55);padding:13px 22px;border-radius:999px;transition:background .3s}
+.pin-btn[aria-pressed="true"]{background:rgba(201,151,0,.18)}
+.steps li{cursor:pointer}
+.steps li.done span:nth-child(2){opacity:.45;text-decoration:line-through;text-decoration-color:var(--red)}
+.dish-switch{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.dish-switch button{font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;padding:13px 22px;border-radius:999px;background:#FFFDF8;box-shadow:0 14px 28px -18px rgba(60,40,20,.45);transition:transform .3s,color .3s}
+.dish-switch button:hover{transform:translateY(-2px)}
+.dish-switch button.active{background:var(--ink);color:var(--paper)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:var(--ink);color:var(--paper);font-family:var(--serif);font-style:italic;font-size:18px;padding:16px 30px;border-radius:999px;box-shadow:0 30px 50px -24px rgba(0,0,0,.5);transition:transform .55s cubic-bezier(.2,.7,.2,1);z-index:80;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
 .course .num{font-family:var(--serif);color:var(--red);font-size:19px}
 .course .who{font-family:var(--serif);font-size:clamp(24px,3.4vw,36px);line-height:1.1}
 .course .who em{font-style:italic;color:#5A4F41;font-size:.72em}
@@ -163,8 +180,13 @@ footer p{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(
 
   <section class="tonight" id="tonight">
     <p class="eyebrow reveal"><span class="dash">—</span>&nbsp; Tonight · One dish</p>
-    <h2 class="dish-title reveal">Butter chicken</h2>
-    <p class="dish-sub reveal">ten interpretations, served in order</p>
+    <h2 class="dish-title reveal" id="dish-title">Butter chicken</h2>
+    <p class="dish-sub reveal" id="dish-sub">ten interpretations, served in order</p>
+    <div class="dish-switch reveal" role="tablist" aria-label="Choose tonight's dish">
+      <button class="active" data-dish="butter" role="tab" aria-selected="true">Butter chicken</button>
+      <button data-dish="dal" role="tab" aria-selected="false">Dal makhani</button>
+      <button data-dish="dosa" role="tab" aria-selected="false">Masala dosa</button>
+    </div>
     <div class="ten reveal" id="ten"></div>
     <article class="served" id="served" aria-live="polite">
       <div class="served-grid">
@@ -179,7 +201,8 @@ footer p{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(
             <div><span>Ingredients</span><b id="s-count">18</b></div>
           </div>
           <ol class="steps" id="s-steps"></ol>
-          <a class="cta watch" href="#" rel="noopener">Watch on YouTube <span>→</span></a>
+          <a class="cta watch" id="s-watch" href="https://www.youtube.com/results?search_query=Ranveer+Brar+butter+chicken" target="_blank" rel="noopener">Watch on YouTube <span>→</span></a>
+          <br><button class="pin-btn" id="s-pin" aria-pressed="true">★ At your table</button>
         </div>
       </div>
     </article>
@@ -254,6 +277,7 @@ footer p{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(
     <p class="note reveal">One dish · Ten interpretations</p>
   </section>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer>
   <a class="brand" href="#top"><img src="logo.svg" alt=""><span class="word" style="font-size:17px">DECIMA</span></a>
   <p>The Ten Kitchens<br><span class="sample">Prototype — sample kitchens until the first dish audit.</span></p>
@@ -294,7 +318,63 @@ function serve(i,scroll){
 }
 document.querySelectorAll('.rail button').forEach(r=>r.addEventListener('click',()=>{serve(+r.dataset.course,false);document.getElementById('tonight').scrollIntoView({behavior:'smooth'});}));
 serve(0,false);
-document.getElementById('ask-form').addEventListener('submit',e=>{e.preventDefault();if(document.getElementById('ask-input').value.trim())document.getElementById('tonight').scrollIntoView({behavior:'smooth'});});
+const DISHES={
+ butter:{title:"Butter chicken",sub:"ten interpretations, served in order",q:"butter chicken"},
+ dal:{title:"Dal makhani",sub:"slow, black, patient — ten ways",q:"dal makhani"},
+ dosa:{title:"Masala dosa",sub:"crisp, golden, contested — ten ways",q:"masala dosa"}
+};
+let currentDish="butter",currentCourse=0;
+let pinned=localStorage.getItem('decima-pinned')||"Ranveer Brar";
+const toast=document.getElementById('toast');let toastTimer;
+function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3400);}
+function refreshPin(){
+  const c=COURSES[currentCourse],isPinned=pinned===c.name,btn=document.getElementById('s-pin');
+  btn.setAttribute('aria-pressed',isPinned);
+  btn.textContent=isPinned?"★ At your table":"☆ Seat at your table";
+  document.querySelectorAll('.course').forEach((el,i)=>{
+    const tag=el.querySelector('.yours-tag');
+    if(COURSES[i].name===pinned&&!tag){const s=document.createElement('span');s.className='yours-tag';s.textContent='Your table';el.lastElementChild.replaceWith(s);}
+    if(COURSES[i].name!==pinned&&tag){const s=document.createElement('span');s.className='go';s.textContent='→';tag.replaceWith(s);}
+  });
+}
+document.getElementById('s-pin').addEventListener('click',()=>{
+  const c=COURSES[currentCourse];
+  pinned=pinned===c.name?"":c.name;
+  localStorage.setItem('decima-pinned',pinned);refreshPin();
+  showToast(pinned?c.name+" is seated at your table.":"Your table is empty — seat a chef.");
+});
+const _serve=serve;
+serve=function(i,scroll){
+  currentCourse=i;_serve(i,scroll);
+  document.querySelectorAll('.course').forEach((el,j)=>el.classList.toggle('active',j===i));
+  const c=COURSES[i];
+  document.getElementById('s-watch').href="https://www.youtube.com/results?search_query="+encodeURIComponent((c.name.startsWith("The ")?"":c.name+" ")+DISHES[currentDish].q+" recipe");
+  document.querySelectorAll('#s-steps li').forEach(li=>li.addEventListener('click',()=>li.classList.toggle('done')));
+  refreshPin();
+};
+document.querySelectorAll('.dish-switch button').forEach(b=>b.addEventListener('click',()=>{
+  currentDish=b.dataset.dish;
+  document.querySelectorAll('.dish-switch button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',x===b);});
+  document.getElementById('dish-title').textContent=DISHES[currentDish].title;
+  document.getElementById('dish-sub').textContent=DISHES[currentDish].sub;
+  serve(currentCourse,false);
+  showToast(DISHES[currentDish].title+" — ten kitchens, seated.");
+}));
+document.querySelectorAll('.week article').forEach((a,i)=>a.addEventListener('click',()=>{
+  const keys=["butter","dal","dosa"];
+  document.querySelector('.dish-switch button[data-dish="'+keys[i]+'"]').click();
+  document.getElementById('tonight').scrollIntoView({behavior:'smooth'});
+}));
+document.getElementById('ask-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=document.getElementById('ask-input').value.trim().toLowerCase();
+  if(!q)return;
+  const key=q.includes('dal')?'dal':q.includes('dosa')?'dosa':q.includes('butter')||q.includes('chicken')?'butter':null;
+  if(key){document.querySelector('.dish-switch button[data-dish="'+key+'"]').click();
+    document.getElementById('tonight').scrollIntoView({behavior:'smooth'});}
+  else showToast("“"+q+"” joins the menu soon — tonight, three evenings are seated.");
+});
+serve(0,false);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
