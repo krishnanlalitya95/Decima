@@ -19,7 +19,8 @@ real kitchens arrive with the first dish audit (butter chicken).
 - **Name:** DECIMA · **Descriptor:** The Ten Kitchens
 - **Tagline:** One dish. Ten interpretations.
 - **Hook:** Where great chefs disagree.
-- **Mark:** ten dots, one per kitchen; chilli for the dish, haldi for yours
+- **Mark:** single-line bowl that reads as a *d*, lid leaf, loop of steam,
+  two dots — chosen by Lalitya 29 Dec 2026 (`logo.svg`)
 - **Canvas:** warm paper `#FFFBF4`, ink `#141210`, hairlines, no shadows
 - **Accents:** chilli `#9E1B1B` (video / the dish), haldi `#C99700` (yours)
 - **Type:** Instrument Serif for dish names and twists; Inter Tight for UI;
