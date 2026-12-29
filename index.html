@@ -8,147 +8,369 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --rice:#FFFBF4; --ink:#141210; --muted:#6B6154; --faint:#8A7B63;
-    --line:#E7DFD2; --chilli:#9E1B1B; --haldi:#C99700;
-    --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
-    --sans:"Inter Tight",-apple-system,"Segoe UI",sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--rice);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
-  header{padding:28px 0;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line)}
-  .wordmark{font-family:var(--serif);font-size:20px;letter-spacing:.34em}
-  .wordmark small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.42em;color:var(--faint);margin-top:5px}
-  nav{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
-  nav a{text-decoration:none;margin-left:26px}
-  nav a:hover{color:var(--ink)}
-  .dots{display:flex;gap:7px;justify-content:center;margin:72px 0 30px}
-  .dots span{width:5px;height:5px;border-radius:50%;background:var(--ink)}
-  .dots span:nth-child(6){background:var(--chilli)}
-  .dots span:nth-child(10){background:var(--haldi)}
-  .hero{text-align:center;padding-bottom:72px}
-  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,9vw,84px);letter-spacing:.3em;padding-left:.3em;line-height:1}
-  .hero .descriptor{font-size:11px;letter-spacing:.46em;padding-left:.46em;color:var(--faint);margin-top:20px;text-transform:uppercase}
-  .rule{width:44px;height:1px;background:var(--haldi);margin:30px auto}
-  .hero .tagline{font-family:var(--serif);font-style:italic;font-size:clamp(20px,4vw,27px);color:#4A4238}
-  .hero p{max-width:520px;margin:22px auto 0;color:var(--muted);line-height:1.7;font-size:15.5px}
-  .search{max-width:520px;margin:38px auto 0;display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
-  .search input{flex:1;border:0;outline:0;padding:16px 22px;font:inherit;font-size:15px;background:transparent;color:var(--ink)}
-  .search button{border:0;background:var(--ink);color:var(--rice);padding:0 26px;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
-  .search button:hover{background:var(--chilli)}
-  section{padding:64px 0;border-top:1px solid var(--line)}
-  .kicker{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);text-align:center}
-  h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,6vw,48px);text-align:center;margin:16px 0 14px}
-  .lede{text-align:center;color:var(--muted);max-width:540px;margin:0 auto;line-height:1.7;font-size:15.5px}
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:48px;border:1px solid var(--line);background:#fff}
-  .split>div{padding:34px 32px}
-  .split>div:first-child{border-right:1px solid var(--line)}
-  .split h3{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:18px}
-  .split li{list-style:none;font-family:var(--serif);font-size:19px;line-height:1.45;padding:9px 0;border-bottom:1px solid var(--line)}
-  .split li:last-child{border-bottom:0}
-  .split .count{font-family:var(--sans);font-size:12px;color:var(--chilli);letter-spacing:.08em}
-  .index{margin-top:48px;border-top:1px solid var(--ink)}
-  .row{display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none}
-  .row:hover{background:#fff}
-  .row .no{font-size:11px;letter-spacing:.2em;color:var(--faint)}
-  .row .chef{font-family:var(--serif);font-size:22px}
-  .row .twist{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:4px}
-  .row .meta{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:right;white-space:nowrap}
-  .row.yours .meta{color:#8a6d00}
-  .badge{display:inline-block;background:var(--haldi);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:9.5px;letter-spacing:.2em;margin-bottom:6px}
-  .note{text-align:center;color:var(--faint);font-size:12.5px;margin-top:22px;font-style:italic;font-family:var(--serif)}
-  .dark{background:#101010;color:#F3EDE2;border-top:0}
-  .dark .kicker{color:#A99F8D}
-  .dark .lede{color:#CFC6B4}
-  .dark h2 em{color:#E8D9AE}
-  footer{padding:44px 0 56px;border-top:1px solid var(--line);text-align:center}
-  footer .wordmark{font-size:16px}
-  footer p{color:var(--faint);font-size:12.5px;margin-top:16px;line-height:1.8}
-  @media(max-width:640px){
-    .split{grid-template-columns:1fr}
-    .split>div:first-child{border-right:0;border-bottom:1px solid var(--line)}
-    nav a{margin-left:16px}
-    .row{grid-template-columns:32px 1fr}
-    .row .meta{grid-column:2;text-align:left}
-  }
+:root{
+  --paper:#FFFBF4; --mist:#F6F1E7; --card:#FFFFFF; --ink:#141210; --muted:#6B6154;
+  --line:#E7DFD2; --red:#CC0808; --red-deep:#990606; --haldi:#C99700; --haldi-soft:#FFF3D6;
+  --shadow-card:0 10px 30px -12px rgba(20,18,17,.12),0 2px 8px -2px rgba(20,18,17,.05);
+  --shadow-float:0 22px 48px -14px rgba(20,18,17,.18),0 6px 16px -4px rgba(20,18,17,.07);
+  --shadow-bowl:0 24px 40px -12px rgba(20,18,17,.28);
+  --radius:28px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--mist);color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:104px}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,251,244,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:52px;height:auto;display:block}
+.wordmark{font-family:"Instrument Serif",Georgia,serif;font-size:22px;letter-spacing:.28em;line-height:1}
+.wordmark small{display:block;font-family:"Inter Tight",sans-serif;font-size:8.5px;letter-spacing:.38em;color:var(--muted);margin-top:5px;font-weight:600}
+nav.top{display:none;gap:28px;font-size:14px;font-weight:500}
+nav.top a{text-decoration:none;color:var(--muted)}
+nav.top a:hover{color:var(--ink)}
+.table-btn{display:none;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:11px 18px;font:600 13.5px "Inter Tight",sans-serif;cursor:pointer}
+
+/* hero */
+.hero{padding:44px 0 8px;text-align:center}
+.hero .mark{width:118px;margin:0 auto 10px;display:block}
+.hero h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(44px,9vw,84px);letter-spacing:.14em;line-height:1.02}
+.hero .tag{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(20px,4.4vw,30px);color:var(--red);margin-top:12px}
+.hero .sub{color:var(--muted);font-size:16px;line-height:1.6;max-width:520px;margin:16px auto 0}
+.search{margin:30px auto 0;max-width:620px;background:var(--card);border-radius:999px;box-shadow:var(--shadow-float);display:flex;align-items:center;padding:6px 6px 6px 24px;gap:10px}
+.search input{flex:1;border:0;outline:0;font:500 16px "Inter Tight",sans-serif;background:transparent;color:var(--ink);min-width:0}
+.search input::placeholder{color:#A79B89}
+.search button{background:var(--red);color:#fff;border:0;border-radius:999px;padding:14px 22px;font:600 14.5px "Inter Tight",sans-serif;cursor:pointer;box-shadow:0 14px 28px -8px rgba(204,8,8,.4)}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:500;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* dish hero card */
+.dish{margin-top:44px;background:var(--card);border-radius:36px;box-shadow:var(--shadow-float);padding:34px 24px 30px;position:relative;overflow:visible}
+.dish-grid{display:grid;gap:8px}
+.bowl-wrap{display:flex;justify-content:center;margin-top:-6px}
+.bowl{width:min(300px,72vw);aspect-ratio:1;border-radius:50%;position:relative;box-shadow:var(--shadow-bowl);
+  background:radial-gradient(circle at 38% 34%,#F6C177 0 18%,#E07B39 34%,#B84A1B 58%,#7E2A10 82%,#5C1D0B 100%)}
+.bowl::before{content:"";position:absolute;inset:9%;border-radius:50%;background:radial-gradient(circle at 42% 38%,#FFD9A0,#E8893B 55%,#A83E14);box-shadow:inset 0 10px 24px rgba(0,0,0,.25)}
+.bowl::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 14px #2B2320,inset 0 0 0 17px #4A3A32}
+.cream{position:absolute;z-index:2;width:34%;height:15%;left:33%;top:30%;border-radius:50%;background:radial-gradient(ellipse at center,#FFF7E8,#F3DDB4);transform:rotate(-14deg);opacity:.95}
+.herb{position:absolute;z-index:2;width:11px;height:11px;border-radius:60% 0 60% 0;background:#2A7E3B}
+.dish h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(38px,7vw,58px);line-height:1.05;text-align:center}
+.dish .meta{text-align:center;color:var(--muted);margin-top:10px;font-size:14.5px}
+.dish .meta b{color:var(--ink)}
+.ingredients{display:flex;gap:14px;justify-content:flex-start;overflow-x:auto;padding:22px 4px 6px;scrollbar-width:none}
+.ingredients::-webkit-scrollbar{display:none}
+.ing{flex:0 0 auto;text-align:center;width:72px}
+.ing .dot{width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--paper);box-shadow:var(--shadow-card);display:flex;align-items:center;justify-content:center;font-family:"Instrument Serif",Georgia,serif;font-size:22px;color:var(--red)}
+.ing span{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:500}
+
+/* consensus / differ */
+.compare{display:grid;gap:16px;margin-top:22px}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:26px 24px}
+.panel h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:27px;margin:8px 0 14px}
+.panel ul{list-style:none}
+.panel li{padding:11px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55;color:#3A342C}
+.panel li:first-of-type{border-top:0}
+.panel li b{color:var(--ink)}
+.count{display:inline-block;background:var(--haldi-soft);color:#7A5B00;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:2px}
+.panel.differ .count{background:#FDECEC;color:var(--red-deep)}
+
+/* the ten */
+.section{margin-top:56px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.section-head h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(32px,6vw,46px);line-height:1.08;margin-top:8px}
+.section-head p{color:var(--muted);font-size:14.5px;max-width:340px;line-height:1.55}
+.ten{display:grid;gap:14px;margin-top:24px}
+.chef{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:20px;display:flex;gap:16px;align-items:center;cursor:pointer;border:2px solid transparent;text-align:left;width:100%;font:inherit;color:inherit;transition:transform .18s ease,border-color .18s ease}
+.chef:hover{transform:translateY(-2px)}
+.chef.on{border-color:var(--red)}
+.avatar{flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Instrument Serif",Georgia,serif;font-size:21px;color:#fff;background:linear-gradient(140deg,#3A342C,#141210)}
+.chef.yours .avatar{background:linear-gradient(140deg,#E3B341,var(--haldi));color:#3A2B00}
+.chef .who{flex:1;min-width:0}
+.chef .name{font-weight:700;font-size:16.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.yours-tag{background:var(--haldi-soft);color:#7A5B00;font-size:10.5px;letter-spacing:.14em;font-weight:700;border-radius:999px;padding:3px 9px}
+.chef .twist{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:17.5px;color:#4A4237;margin-top:3px;line-height:1.35}
+.chef .facts{color:var(--muted);font-size:13px;margin-top:6px}
+.chef .go{flex:0 0 auto;width:42px;height:42px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--red);font-size:18px}
+.chef.on .go{background:var(--red);color:#fff}
+
+/* chef detail */
+.detail{margin-top:22px;background:var(--ink);color:var(--paper);border-radius:36px;box-shadow:var(--shadow-float);padding:32px 24px}
+.detail .label{color:#A99F8D}
+.detail h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(30px,6vw,42px);margin:10px 0 6px;line-height:1.1}
+.detail .twist{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:20px;color:#E8DCC4}
+.detail .facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.fact{background:rgba(255,251,244,.08);border-radius:16px;padding:12px 16px;font-size:13px;color:#CFC6B4}
+.fact b{display:block;color:var(--paper);font-size:17px;margin-top:2px}
+.steps{margin-top:26px;display:grid;gap:14px}
+.step{display:flex;gap:16px;align-items:flex-start;background:rgba(255,251,244,.05);border-radius:20px;padding:18px}
+.step .n{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:"Instrument Serif",Georgia,serif;font-size:17px}
+.step p{font-size:15px;line-height:1.6;color:#EDE5D5;flex:1}
+.step .ts{flex:0 0 auto;background:var(--red);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:700 12.5px "Inter Tight",sans-serif;cursor:pointer}
+.watch{margin-top:26px;display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;text-decoration:none;border-radius:999px;padding:8px 8px 8px 24px;font-weight:600;font-size:15px;box-shadow:0 14px 28px -8px rgba(204,8,8,.45)}
+.watch .arr{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--red);display:flex;align-items:center;justify-content:center;font-size:17px}
+
+/* this week */
+.week{display:grid;gap:14px;margin-top:24px}
+.week-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:24px;position:relative;overflow:hidden}
+.week-card .mini-bowl{width:86px;height:86px;border-radius:50%;float:right;margin:-6px -6px 8px 14px;box-shadow:var(--shadow-bowl)}
+.week-card h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:27px;line-height:1.12}
+.week-card p{color:var(--muted);font-size:14.5px;line-height:1.55;margin-top:8px}
+.week-card .label{color:var(--red)}
+
+/* footer + dock */
+footer{margin-top:72px;border-top:1px solid var(--line);padding:36px 0 10px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.7}
+footer img{width:74px;margin:0 auto 12px;display:block}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;background:var(--ink);border-radius:999px;box-shadow:0 18px 34px -10px rgba(20,18,17,.5);display:flex;align-items:center;gap:4px;padding:8px}
+.dock a{color:#CFC6B4;text-decoration:none;font-size:13px;font-weight:600;padding:11px 16px;border-radius:999px;white-space:nowrap}
+.dock a.on{background:var(--red);color:#fff}
+.sample{margin-top:18px;text-align:center;color:#A79B89;font-size:12.5px}
+
+/* tablet */
+@media(min-width:700px){
+  nav.top{display:flex}
+  .table-btn{display:block}
+  .compare{grid-template-columns:1fr 1fr}
+  .ten{grid-template-columns:1fr 1fr}
+  .week{grid-template-columns:repeat(3,1fr)}
+  .ingredients{justify-content:center}
+  .dish{padding:44px 44px 38px}
+  .detail{padding:44px}
+}
+/* desktop */
+@media(min-width:1024px){
+  body{padding-bottom:40px}
+  .dock{display:none}
+  .dish-grid{grid-template-columns:1fr 1.1fr;align-items:center;gap:36px}
+  .dish h2,.dish .meta{text-align:left}
+  .bowl{width:380px}
+  .ten{grid-template-columns:repeat(3,1fr)}
+  .chef{flex-direction:column;align-items:flex-start;padding:26px}
+  .chef .go{align-self:flex-end;margin-top:6px}
+  .hero{padding-top:64px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="wordmark">DECIMA<small>THE TEN KITCHENS</small></div>
-    <nav><a href="#dish">This week</a><a href="#differ">Where they differ</a><a href="#ten">The Ten</a></nav>
-  </header>
 
-  <div class="hero">
-    <div style="text-align:center;margin:56px 0 8px"><img src="logo.svg" alt="Decima" width="150"></div>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#">
+      <img src="logo.svg" alt="Decima">
+      <span class="wordmark">DECIMA<small>THE TEN KITCHENS</small></span>
+    </a>
+    <nav class="top">
+      <a href="#dish">This week</a>
+      <a href="#compare">Where they differ</a>
+      <a href="#ten">The Ten</a>
+    </nav>
+    <button class="table-btn" type="button">Your table</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <img class="mark" src="logo.svg" alt="">
     <h1>DECIMA</h1>
-    <div class="descriptor">The Ten Kitchens</div>
-    <div class="rule"></div>
-    <div class="tagline">One dish. Ten interpretations.</div>
-    <p>Search a dish. See how ten chefs cook it — where they agree, where they differ, and which version is yours tonight.</p>
-    <form class="search" onsubmit="return false">
-      <input type="search" placeholder="What are we cooking?" aria-label="Search a dish">
-      <button type="submit">Decide</button>
+    <p class="tag">One dish. Ten interpretations.</p>
+    <p class="sub">How ten chefs cook the same dish — where they agree, where they differ, and which version is yours tonight.</p>
+    <form class="search" id="searchForm">
+      <input id="searchInput" type="search" placeholder="What are we cooking?" aria-label="Search a dish" value="Butter chicken">
+      <button type="submit">Search</button>
     </form>
-  </div>
-
-  <section id="dish">
-    <div class="kicker">This week · No. 01</div>
-    <h2>Butter Chicken</h2>
-    <p class="lede">Ten kitchens. One gravy, argued over with love. The consensus is firm; the disagreement is where the cooking gets interesting.</p>
-
-    <div class="split" id="differ">
-      <div>
-        <h3>The consensus — all ten agree</h3>
-        <ul>
-          <li>Tomato, butter, patience</li>
-          <li>Chicken charred before it meets the gravy</li>
-          <li>Kasuri methi, crushed between palms, at the end</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Where they differ</h3>
-        <ul>
-          <li>Cream <span class="count">6 of 10</span> · cashew paste <span class="count">4 of 10</span></li>
-          <li>Smoke the gravy with a hot coal <span class="count">3 of 10</span></li>
-          <li>Honey, a whisper <span class="count">5 of 10</span> · never <span class="count">5 of 10</span></li>
-        </ul>
-      </div>
+    <div class="chips" role="group" aria-label="Intent">
+      <button class="chip on" type="button">All ten</button>
+      <button class="chip" type="button">Fastest</button>
+      <button class="chip" type="button">Most traditional</button>
+      <button class="chip" type="button">Your chef</button>
     </div>
-    <p class="note">Six smoke the gravy. Four don't. Both are right.</p>
   </section>
 
-  <section id="ten">
-    <div class="kicker">Selected, not ranked</div>
-    <h2>The Ten</h2>
-    <p class="lede">Your chef first, then the nine worth your evening. Tap a kitchen for its twist, its method, and the moment in the video where it happens.</p>
-    <div class="index">
-      <a class="row yours" href="#"><span class="no">—</span><span><span class="badge">YOUR TABLE</span><span class="chef">Your chef</span><span class="twist">The version you trust, on every dish you search.</span></span><span class="meta">Always first</span></a>
-      <a class="row" href="#"><span class="no">01</span><span><span class="chef">The Traditionalist</span><span class="twist">Old Delhi method, no shortcuts.</span></span><span class="meta">55 min</span></a>
-      <a class="row" href="#"><span class="no">02</span><span><span class="chef">The Weeknight Cook</span><span class="twist">One pan, thirty minutes, no compromise you can taste.</span></span><span class="meta">30 min</span></a>
-      <a class="row" href="#"><span class="no">03</span><span><span class="chef">The Smoker</span><span class="twist">Finishes the gravy over a hot coal.</span></span><span class="meta">50 min</span></a>
-      <a class="row" href="#"><span class="no">04</span><span><span class="chef">The Minimalist</span><span class="twist">Nine ingredients. Nothing to hide behind.</span></span><span class="meta">40 min</span></a>
+  <section class="dish" id="dish">
+    <div class="dish-grid">
+      <div class="bowl-wrap">
+        <div class="bowl" aria-hidden="true">
+          <span class="cream"></span>
+          <span class="herb" style="left:38%;top:34%"></span>
+          <span class="herb" style="left:52%;top:44%"></span>
+          <span class="herb" style="left:44%;top:56%"></span>
+          <span class="herb" style="left:60%;top:30%"></span>
+        </div>
+      </div>
+      <div>
+        <p class="label" style="color:var(--red)">This week · The dish</p>
+        <h2 id="dishName">Butter chicken</h2>
+        <p class="meta"><b>Ten kitchens</b> · selected for this dish, not ranked · every version credited to its chef</p>
+        <div class="ingredients" aria-label="Key ingredients">
+          <div class="ing"><div class="dot">T</div><span>Tomato</span></div>
+          <div class="ing"><div class="dot">B</div><span>Butter</span></div>
+          <div class="ing"><div class="dot">C</div><span>Cream</span></div>
+          <div class="ing"><div class="dot">K</div><span>Kasuri methi</span></div>
+          <div class="ing"><div class="dot">G</div><span>Garam masala</span></div>
+          <div class="ing"><div class="dot">+9</div><span>More</span></div>
+        </div>
+      </div>
     </div>
-    <p class="note">Prototype sample — real kitchens arrive with the first dish audit.</p>
   </section>
-</div>
 
-<section class="dark">
-  <div class="wrap">
-    <div class="kicker">Decima</div>
-    <h2>Where great chefs <em>disagree.</em></h2>
-    <p class="lede">Decima — Latin for “the tenth”, and the Fate who measured the thread. Ten kitchens measure the dish. You decide how it ends.</p>
-  </div>
-</section>
+  <section class="compare" id="compare">
+    <div class="panel">
+      <p class="label">The consensus</p>
+      <h3>Where all ten agree</h3>
+      <ul>
+        <li><b>Char the chicken first.</b> The smoke is not decoration; it is the dish.</li>
+        <li><b>Tomato, cooked down.</b> Raw tomato taste is the one unforgivable thing.</li>
+        <li><b>Kasuri methi at the end.</b> Crushed between palms, never boiled.</li>
+        <li><b>Butter twice</b> — once to cook, once to finish.</li>
+      </ul>
+    </div>
+    <div class="panel differ">
+      <p class="label" style="color:var(--red)">Where they differ</p>
+      <h3>Where great chefs disagree</h3>
+      <ul>
+        <li><b>Cream</b> vs <b>cashew paste</b> for body <span class="count">6 of 10 cream</span></li>
+        <li><b>Smoke the gravy</b> with a hot coal, or not at all <span class="count">4 of 10 smoke</span></li>
+        <li><b>Sugar</b> — a pinch, or honey, or nothing <span class="count">5 of 10 sweeten</span></li>
+        <li><b>Onion</b> in the makhani, or tomato alone <span class="count">3 of 10 onion</span></li>
+      </ul>
+    </div>
+  </section>
 
-<footer>
-  <div class="wordmark">DECIMA<small>THE TEN KITCHENS</small></div>
-  <p>One dish. Ten interpretations.<br>Every kitchen credited. Every version linked to its chef.</p>
-</footer>
+  <section class="section" id="ten">
+    <div class="section-head">
+      <div>
+        <p class="label">The Ten</p>
+        <h2>Ten kitchens,<br>one decision.</h2>
+      </div>
+      <p>Selected for this dish. Your chef sits first, at your table. Tap a kitchen to see its version.</p>
+    </div>
+    <div class="ten" id="tenGrid"></div>
+    <p class="sample">Prototype sample data — real kitchens arrive with the first dish audit.</p>
+  </section>
+
+  <section class="detail" id="detail" aria-live="polite">
+    <p class="label" id="dLabel">Your table · First on every dish</p>
+    <h3 id="dName">Ranveer Brar</h3>
+    <p class="twist" id="dTwist">“Smokes the gravy with a hot coal.”</p>
+    <div class="facts">
+      <div class="fact">Total time<b id="dTime">55 min</b></div>
+      <div class="fact">Difficulty<b id="dDiff">Medium</b></div>
+      <div class="fact">Ingredients<b id="dIng">18</b></div>
+      <div class="fact">The split<b id="dSplit">Cream · smoke</b></div>
+    </div>
+    <div class="steps" id="dSteps"></div>
+    <a class="watch" href="#" onclick="return false">Watch on YouTube <span class="arr">↗</span></a>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <p class="label">This week</p>
+        <h2>Edited, like an issue.</h2>
+      </div>
+      <p>One dish at a time, considered properly. No feed, no noise.</p>
+    </div>
+    <div class="week">
+      <article class="week-card">
+        <div class="mini-bowl" style="background:radial-gradient(circle at 40% 35%,#F6C177,#B84A1B 70%)"></div>
+        <p class="label">Now</p><h3>Butter chicken</h3>
+        <p>Cream or cashew? Six kitchens say cream. Four would not dare.</p>
+      </article>
+      <article class="week-card">
+        <div class="mini-bowl" style="background:radial-gradient(circle at 40% 35%,#8A5A33,#3E2412 72%)"></div>
+        <p class="label">Next</p><h3>Dal makhani</h3>
+        <p>Overnight, or forty minutes? The ten are not close on this one.</p>
+      </article>
+      <article class="week-card">
+        <div class="mini-bowl" style="background:radial-gradient(circle at 40% 35%,#F3D98B,#C99700 72%)"></div>
+        <p class="label">Then</p><h3>Masala dosa</h3>
+        <p>The batter is the argument. Everything else is garnish.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <img src="logo.svg" alt="">
+    <p><span class="serif" style="font-size:19px;color:var(--ink)">DECIMA</span> · The Ten Kitchens</p>
+    <p>One dish. Ten interpretations. Where great chefs disagree.</p>
+    <p>Every kitchen credited. Every version links to its chef's own video.</p>
+  </footer>
+</main>
+
+<nav class="dock" aria-label="Primary">
+  <a href="#dish" class="on">Dish</a>
+  <a href="#compare">Differ</a>
+  <a href="#ten">The Ten</a>
+  <a href="#detail">Your table</a>
+</nav>
+
+<script>
+const chefs=[
+ {name:"Ranveer Brar",yours:true,twist:"Smokes the gravy with a hot coal.",time:"55 min",diff:"Medium",ing:18,split:"Cream · smoke",
+  steps:[["Marinate in hung curd, chilli and mustard oil. Rest it properly.","0:42"],["Char the chicken until the edges catch. That char is flavour.","4:18"],["Tomato and butter, cooked down until the fat separates.","9:05"],["Smoke the finished gravy with a hot coal under a lid.","16:40"]]},
+ {name:"Chef Two",twist:"Cashew paste, no cream at all.",time:"45 min",diff:"Easy",ing:15,split:"Cashew · no smoke",
+  steps:[["Soak cashews in warm water while the chicken marinates.","1:10"],["Blend tomato with the cashews for body.","6:22"],["Finish with butter and kasuri methi off the heat.","13:15"]]},
+ {name:"Chef Three",twist:"The old Delhi way — tomato alone, no onion.",time:"70 min",diff:"Medium",ing:16,split:"Cream · no onion",
+  steps:[["Reduce tomatoes slowly. Patience is the ingredient.","2:30"],["Strain the makhani twice for silk.","11:48"],["Cream in a thin stream, never a pour.","18:02"]]},
+ {name:"Chef Four",twist:"Weeknight version. Thirty minutes, honestly.",time:"30 min",diff:"Easy",ing:12,split:"Cream · honey",
+  steps:[["One pan. Chicken first, out, then the sauce in its fat.","0:55"],["Honey instead of sugar, at the very end.","12:40"],["Butter, methi, serve. Do not overthink it.","19:20"]]},
+ {name:"Chef Five",twist:"Charcoal twice — chicken and gravy.",time:"65 min",diff:"Hard",ing:19,split:"Cream · double smoke",
+  steps:[["Smoke the marinade before the chicken even cooks.","3:12"],["Char hard over open flame.","8:44"],["Second smoke, finished dish, two minutes only.","21:10"]]},
+ {name:"Chef Six",twist:"No sugar. The tomato carries the sweetness.",time:"50 min",diff:"Medium",ing:14,split:"Cashew · no sugar",
+  steps:[["Choose ripe tomatoes or do not start.","1:05"],["Cook the puree until it darkens a shade.","7:36"],["Cashew and butter for roundness, not sweetness.","15:28"]]}
+];
+const grid=document.getElementById('tenGrid');
+function initials(n){return n.split(' ').map(w=>w[0]).slice(0,2).join('')}
+function render(){
+  grid.innerHTML=chefs.map((c,i)=>`
+   <button class="chef ${c.yours?'yours':''} ${i===0?'on':''}" data-i="${i}" type="button">
+     <span class="avatar">${initials(c.name)}</span>
+     <span class="who">
+       <span class="name">${c.name}${c.yours?'<span class="yours-tag">YOUR TABLE</span>':''}</span>
+       <span class="twist">“${c.twist}”</span>
+       <span class="facts">${c.time} · ${c.diff} · ${c.ing} ingredients</span>
+     </span>
+     <span class="go">↗</span>
+   </button>`).join('');
+  grid.querySelectorAll('.chef').forEach(el=>el.addEventListener('click',()=>select(+el.dataset.i)));
+}
+function select(i){
+  const c=chefs[i];
+  grid.querySelectorAll('.chef').forEach((el,j)=>el.classList.toggle('on',j===i));
+  document.getElementById('dLabel').textContent=c.yours?'Your table · First on every dish':'The Ten · Selected for this dish';
+  document.getElementById('dName').textContent=c.name;
+  document.getElementById('dTwist').textContent='“'+c.twist+'”';
+  document.getElementById('dTime').textContent=c.time;
+  document.getElementById('dDiff').textContent=c.diff;
+  document.getElementById('dIng').textContent=c.ing;
+  document.getElementById('dSplit').textContent=c.split;
+  document.getElementById('dSteps').innerHTML=c.steps.map((s,j)=>`
+    <div class="step"><span class="n">${j+1}</span><p>${s[0]}</p><button class="ts" type="button" title="Jump to this moment in the chef's video">${s[1]}</button></div>`).join('');
+  if(window.innerWidth<1024)document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+render();select(0);
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');
+}));
+document.getElementById('searchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const q=document.getElementById('searchInput').value.trim();
+  if(q)document.getElementById('dishName').textContent=q.charAt(0).toUpperCase()+q.slice(1);
+  document.getElementById('dish').scrollIntoView({behavior:'smooth'});
+});
+document.querySelectorAll('.dock a').forEach(a=>a.addEventListener('click',()=>{
+  document.querySelectorAll('.dock a').forEach(x=>x.classList.remove('on'));a.classList.add('on');
+}));
+</script>
 </body>
 </html>
