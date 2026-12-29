@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DECIMA — The Ten Kitchens</title>
+<meta name="description" content="One dish. Ten interpretations. Decima shows how ten chefs cook the same dish, where they agree, and where they differ.">
+<style>
+  :root{
+    --rice:#FFFBF4; --ink:#141210; --muted:#6B6154; --faint:#8A7B63;
+    --line:#E7DFD2; --chilli:#9E1B1B; --haldi:#C99700;
+    --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+    --sans:"Inter Tight",-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--rice);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  header{padding:28px 0;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line)}
+  .wordmark{font-family:var(--serif);font-size:20px;letter-spacing:.34em}
+  .wordmark small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.42em;color:var(--faint);margin-top:5px}
+  nav{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  nav a{text-decoration:none;margin-left:26px}
+  nav a:hover{color:var(--ink)}
+  .dots{display:flex;gap:7px;justify-content:center;margin:72px 0 30px}
+  .dots span{width:5px;height:5px;border-radius:50%;background:var(--ink)}
+  .dots span:nth-child(6){background:var(--chilli)}
+  .dots span:nth-child(10){background:var(--haldi)}
+  .hero{text-align:center;padding-bottom:72px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,9vw,84px);letter-spacing:.3em;padding-left:.3em;line-height:1}
+  .hero .descriptor{font-size:11px;letter-spacing:.46em;padding-left:.46em;color:var(--faint);margin-top:20px;text-transform:uppercase}
+  .rule{width:44px;height:1px;background:var(--haldi);margin:30px auto}
+  .hero .tagline{font-family:var(--serif);font-style:italic;font-size:clamp(20px,4vw,27px);color:#4A4238}
+  .hero p{max-width:520px;margin:22px auto 0;color:var(--muted);line-height:1.7;font-size:15.5px}
+  .search{max-width:520px;margin:38px auto 0;display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+  .search input{flex:1;border:0;outline:0;padding:16px 22px;font:inherit;font-size:15px;background:transparent;color:var(--ink)}
+  .search button{border:0;background:var(--ink);color:var(--rice);padding:0 26px;font:inherit;font-size:11px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+  .search button:hover{background:var(--chilli)}
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  .kicker{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);text-align:center}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,6vw,48px);text-align:center;margin:16px 0 14px}
+  .lede{text-align:center;color:var(--muted);max-width:540px;margin:0 auto;line-height:1.7;font-size:15.5px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:48px;border:1px solid var(--line);background:#fff}
+  .split>div{padding:34px 32px}
+  .split>div:first-child{border-right:1px solid var(--line)}
+  .split h3{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);font-weight:600;margin-bottom:18px}
+  .split li{list-style:none;font-family:var(--serif);font-size:19px;line-height:1.45;padding:9px 0;border-bottom:1px solid var(--line)}
+  .split li:last-child{border-bottom:0}
+  .split .count{font-family:var(--sans);font-size:12px;color:var(--chilli);letter-spacing:.08em}
+  .index{margin-top:48px;border-top:1px solid var(--ink)}
+  .row{display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+  .row:hover{background:#fff}
+  .row .no{font-size:11px;letter-spacing:.2em;color:var(--faint)}
+  .row .chef{font-family:var(--serif);font-size:22px}
+  .row .twist{display:block;font-family:var(--sans);font-size:13.5px;color:var(--muted);margin-top:4px}
+  .row .meta{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-align:right;white-space:nowrap}
+  .row.yours .meta{color:#8a6d00}
+  .badge{display:inline-block;background:var(--haldi);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:9.5px;letter-spacing:.2em;margin-bottom:6px}
+  .note{text-align:center;color:var(--faint);font-size:12.5px;margin-top:22px;font-style:italic;font-family:var(--serif)}
+  .dark{background:#101010;color:#F3EDE2;border-top:0}
+  .dark .kicker{color:#A99F8D}
+  .dark .lede{color:#CFC6B4}
+  .dark h2 em{color:#E8D9AE}
+  footer{padding:44px 0 56px;border-top:1px solid var(--line);text-align:center}
+  footer .wordmark{font-size:16px}
+  footer p{color:var(--faint);font-size:12.5px;margin-top:16px;line-height:1.8}
+  @media(max-width:640px){
+    .split{grid-template-columns:1fr}
+    .split>div:first-child{border-right:0;border-bottom:1px solid var(--line)}
+    nav a{margin-left:16px}
+    .row{grid-template-columns:32px 1fr}
+    .row .meta{grid-column:2;text-align:left}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="wordmark">DECIMA<small>THE TEN KITCHENS</small></div>
+    <nav><a href="#dish">This week</a><a href="#differ">Where they differ</a><a href="#ten">The Ten</a></nav>
+  </header>
+
+  <div class="hero">
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <h1>DECIMA</h1>
+    <div class="descriptor">The Ten Kitchens</div>
+    <div class="rule"></div>
+    <div class="tagline">One dish. Ten interpretations.</div>
+    <p>Search a dish. See how ten chefs cook it — where they agree, where they differ, and which version is yours tonight.</p>
+    <form class="search" onsubmit="return false">
+      <input type="search" placeholder="What are we cooking?" aria-label="Search a dish">
+      <button type="submit">Decide</button>
+    </form>
+  </div>
+
+  <section id="dish">
+    <div class="kicker">This week · No. 01</div>
+    <h2>Butter Chicken</h2>
+    <p class="lede">Ten kitchens. One gravy, argued over with love. The consensus is firm; the disagreement is where the cooking gets interesting.</p>
+
+    <div class="split" id="differ">
+      <div>
+        <h3>The consensus — all ten agree</h3>
+        <ul>
+          <li>Tomato, butter, patience</li>
+          <li>Chicken charred before it meets the gravy</li>
+          <li>Kasuri methi, crushed between palms, at the end</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Where they differ</h3>
+        <ul>
+          <li>Cream <span class="count">6 of 10</span> · cashew paste <span class="count">4 of 10</span></li>
+          <li>Smoke the gravy with a hot coal <span class="count">3 of 10</span></li>
+          <li>Honey, a whisper <span class="count">5 of 10</span> · never <span class="count">5 of 10</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Six smoke the gravy. Four don't. Both are right.</p>
+  </section>
+
+  <section id="ten">
+    <div class="kicker">Selected, not ranked</div>
+    <h2>The Ten</h2>
+    <p class="lede">Your chef first, then the nine worth your evening. Tap a kitchen for its twist, its method, and the moment in the video where it happens.</p>
+    <div class="index">
+      <a class="row yours" href="#"><span class="no">—</span><span><span class="badge">YOUR TABLE</span><span class="chef">Your chef</span><span class="twist">The version you trust, on every dish you search.</span></span><span class="meta">Always first</span></a>
+      <a class="row" href="#"><span class="no">01</span><span><span class="chef">The Traditionalist</span><span class="twist">Old Delhi method, no shortcuts.</span></span><span class="meta">55 min</span></a>
+      <a class="row" href="#"><span class="no">02</span><span><span class="chef">The Weeknight Cook</span><span class="twist">One pan, thirty minutes, no compromise you can taste.</span></span><span class="meta">30 min</span></a>
+      <a class="row" href="#"><span class="no">03</span><span><span class="chef">The Smoker</span><span class="twist">Finishes the gravy over a hot coal.</span></span><span class="meta">50 min</span></a>
+      <a class="row" href="#"><span class="no">04</span><span><span class="chef">The Minimalist</span><span class="twist">Nine ingredients. Nothing to hide behind.</span></span><span class="meta">40 min</span></a>
+    </div>
+    <p class="note">Prototype sample — real kitchens arrive with the first dish audit.</p>
+  </section>
+</div>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="kicker">Decima</div>
+    <h2>Where great chefs <em>disagree.</em></h2>
+    <p class="lede">Decima — Latin for “the tenth”, and the Fate who measured the thread. Ten kitchens measure the dish. You decide how it ends.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wordmark">DECIMA<small>THE TEN KITCHENS</small></div>
+  <p>One dish. Ten interpretations.<br>Every kitchen credited. Every version linked to its chef.</p>
+</footer>
+</body>
+</html>
